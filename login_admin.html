@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Admin — Care4U</title>
+    <link rel="stylesheet" href="logstyle.css">
+    <link rel="stylesheet" href="stylen.css">
+</head>
+<body>
+
+    <!-- Header identique à nouvel.html -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-icon">
+                <img src="img1.png" alt="" width="150px" height="100px">
+            </div>
+            <nav class="nav-links">
+                <a href="nouvel.html">Accueil</a>
+                <a href="loginm.php">Espace Médecin</a>
+                <a href="login_admin.html" class="espmed">Espace Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenu principal de la page de connexion -->
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo">
+                        <img src="img1.png" alt="Care4U">
+                    </div>
+                    <h1>Espace Administration</h1>
+                    <p>Connectez-vous pour accéder à la gestion</p>
+                </div>
+
+                <form id="loginForm" onsubmit="return handleLogin(event)">
+                    <div class="input-group">
+                        <label for="username">
+                            <span class="input-icon">👤</span>
+                            Identifiant
+                        </label>
+                        <input type="text" id="username" name="username" placeholder="admin" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">
+                            <span class="input-icon">🔒</span>
+                            Mot de passe
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" placeholder="••••••" required>
+                        </div>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember"> Se souvenir de moi
+                        </label>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <span>🔐</span> Se connecter
+                    </button>
+
+                    <div class="error-message" id="errorMessage"></div>
+                </form>
+
+                <div class="login-footer">
+                    <p>© 2026 Care4U · Accès réservé aux administrateurs</p>
+                </div>
+            </div>
+
+            <div class="login-bg-decoration"></div>
+        </div>
+    </div>
+
+    <script>
+        // Identifiants de connexion
+        const ADMIN_CREDENTIALS = {
+            username: "admin",
+            password: "admin"
+        };
+
+        // Vérifier si l'utilisateur est déjà connecté
+        function checkExistingSession() {
+            const isLoggedIn = sessionStorage.getItem("admin_logged_in") === "true";
+            const rememberMe = localStorage.getItem("admin_remember");
+            
+            if (isLoggedIn) {
+                window.location.href = "espace admin.html";
+                return true;
+            }
+            
+            if (rememberMe === "true") {
+                const savedUsername = localStorage.getItem("admin_username");
+                if (savedUsername) {
+                    document.getElementById("username").value = savedUsername;
+                    document.getElementById("remember").checked = true;
+                }
+            }
+            return false;
+        }
+
+        // Gestion de la soumission du formulaire
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+            const rememberMe = document.getElementById("remember").checked;
+            const errorDiv = document.getElementById("errorMessage");
+            
+            errorDiv.style.display = "none";
+            errorDiv.textContent = "";
+            
+            if (!username || !password) {
+                showError("Veuillez remplir tous les champs.");
+                return false;
+            }
+            
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                sessionStorage.setItem("admin_logged_in", "true");
+                sessionStorage.setItem("admin_username", username);
+                
+                if (rememberMe) {
+                    localStorage.setItem("admin_remember", "true");
+                    localStorage.setItem("admin_username", username);
+                } else {
+                    localStorage.removeItem("admin_remember");
+                    localStorage.removeItem("admin_username");
+                }
+                
+                const btn = document.querySelector(".login-btn");
+                btn.innerHTML = "<span>✅</span> Connexion réussie...";
+                btn.style.background = "#059669";
+                
+                setTimeout(() => {
+                    window.location.href = "espace admin.html";
+                }, 800);
+            } else {
+                showError("Identifiant ou mot de passe incorrect.");
+                
+                const card = document.querySelector(".login-card");
+                card.style.animation = "shake 0.3s ease-in-out";
+                setTimeout(() => {
+                    card.style.animation = "";
+                }, 300);
+                
+                document.getElementById("password").value = "";
+                document.getElementById("password").focus();
+            }
+            
+            return false;
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById("errorMessage");
+            errorDiv.textContent = message;
+            errorDiv.style.display = "block";
+        }
+        
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            const toggleBtn = document.querySelector(".toggle-password");
+            
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                toggleBtn.textContent = "🙈";
+            } else {
+                passwordInput.type = "password";
+                toggleBtn.textContent = "👁️";
+            }
+        }
+        
+        window.addEventListener("load", function() {
+            checkExistingSession();
+            
+            if (sessionStorage.getItem("logout_success")) {
+                sessionStorage.removeItem("logout_success");
+                showError("Vous avez été déconnecté avec succès.");
+                setTimeout(() => {
+                    const errorDiv = document.getElementById("errorMessage");
+                    if (errorDiv) errorDiv.style.display = "none";
+                }, 3000);
+            }
+        });
+        
+        document.getElementById("password").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                handleLogin(e);
+            }
+        });
+    </script>
+
+    <style>
+        /* Styles supplémentaires pour l'intégration avec le header */
+        body {
+            background: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Ajustement du wrapper de login pour prendre en compte le header */
+        .login-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+            padding: 2rem;
+        }
+
+        /* Ajustement du conteneur pour éviter les conflits */
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Réinitialisation des styles du body venant de stylen.css */
+        body {
+            display: block;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-wrapper {
+                min-height: calc(100vh - 120px);
+                padding: 1rem;
+            }
+            
+            .login-container {
+                margin: 1rem auto;
+            }
+        }
+    </style>
+
+</body>
+</html>

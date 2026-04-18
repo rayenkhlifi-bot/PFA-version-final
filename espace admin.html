@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Admin — Care4U</title>
+    <link rel="stylesheet" href="styleadmin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- sidebar -->
+    <sidebar class="sidebar">
+        <div class="sidebar-logo">
+            <img src="img1.png" alt="Care4U">
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-label">Navigation</div>
+            <a href="nouvel.html"        class="sidebar-link">🏠 Accueil</a>
+            <a href="#"                  class="sidebar-link active">👨‍⚕️ Médecins</a>
+            
+            <!-- Ligne de séparation -->
+            <div class="sidebar-divider"></div>
+            
+            <div class="sidebar-section-label">Compte</div>
+            <a href="#" class="sidebar-link logout-link" onclick="adminLogout(); return false;">
+                🚪 Déconnexion
+            </a>
+    
+        
+        </nav>
+        <div class="sidebar-footer">© 2026 Care4U · Tous droits réservés</div> 
+    </sidebar>
+
+    <!-- CONTENU -->
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-title">
+                <h2>Gestion des Médecins</h2>
+                <p>Ajoutez, modifiez ou supprimez un médecin</p>
+            </div>
+            <div class="topbar-buttons">
+                <a href="nouvel.html" class="topbar-accueil">🏠 Retour au site</a>
+                <!-- Bouton déconnexion retiré de la topbar (maintenant dans sidebar) -->
+            </div>
+        </header>
+
+        <div class="page-content">
+            <!-- Le reste du contenu reste identique -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon violet">👨‍⚕️</div>
+                    <div class="stat-info"><p>Total médecins</p><h3 id="stat-total">—</h3></div>
+                </div>
+    
+                <div class="stat-card">
+                    <div class="stat-icon vert">✅</div>
+                    <div class="stat-info"><p>Dernière action</p><h3 id="stat-action" style="font-size:0.9rem;font-weight:600;color:#6b7280;">—</h3></div>
+                </div>
+            </div>
+
+            <div class="form-panel">
+                <div class="panel-header">
+                    <div class="panel-header-dot"></div>
+                    <h3 id="form-titre">Ajouter un médecin</h3>
+                </div>
+                <input type="hidden" id="medecin-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nom">Nom complet *</label>
+                        <input type="text" id="nom" placeholder="Ex: Dr. Tarek Ben Chedli">
+                    </div>
+                    <div class="form-group">
+                        <label for="specialite">Spécialité *</label>
+                        <select id="specialite">
+                            <option value="">— Choisir —</option>
+                            <option>Cardiologie</option><option>Dentisterie</option>
+                            <option>Dermatologie</option><option>Généraliste</option>
+                            <option>Ophtalmologie</option><option>Pédiatrie</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="exemple@care4u.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="motdepasse">Mot de passe *</label>
+                        <input type="password" id="motdepasse" placeholder="********">
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone">Téléphone</label>
+                        <input type="text" id="telephone" placeholder="+216 71 234 567">
+                    </div>
+                    <div class="form-group">
+                        <label for="adresse">Adresse / Cabinet</label>
+                        <input type="text" id="adresse" placeholder="Centre médicale Care4U">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-save" onclick="sauvegarder()">💾 Enregistrer</button>
+                    <button class="btn-cancel" id="btn-cancel" onclick="annuler()">✕ Annuler</button>
+                </div>
+                <div class="alert" id="alert"></div>
+            </div>
+
+            <!-- TABLEAU -->
+            <div class="table-panel">
+                <div class="table-panel-header">
+                    <h3>Liste des médecins</h3>
+                    <span class="total-badge" id="total-label">0 médecin</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th><th>Médecin</th><th>Spécialité</th>
+                                <th>Email</th><th>Téléphone</th><th>Adresse</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody">
+                            <tr class="empty-row"><td colspan="7">Chargement....</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL SUPPRESSION -->
+<div class="modal-bg" id="modal">
+    <div class="modal-box">
+        <div class="modal-icon">🗑️</div>
+        <h4>Supprimer ce médecin ?</h4>
+        <p>Cette action est définitive. Le médecin sera retiré de toutes les pages du site.</p>
+        <div class="modal-btns">
+            <button class="btn-confirm-del"    onclick="confirmerSuppression()">Oui, supprimer</button>
+            <button class="btn-confirm-cancel" onclick="fermerModal()">Annuler</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DÉCONNEXION -->
+<div class="modal-bg" id="logoutModal">
+    <div class="modal-box">
+        <div class="modal-icon" style="background: #ede9fe; color: #7c3aed;">🚪</div>
+        <h4>Se déconnecter ?</h4>
+        <p>Êtes-vous sûr de vouloir quitter l'espace administration ?</p>
+        <div class="modal-btns">
+            <button class="btn-confirm-del" style="background:#7c3aed;" onclick="confirmLogout()">Oui, me déconnecter</button>
+            <button class="btn-confirm-cancel" onclick="fermerLogoutModal()">Annuler</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Vérification de session pour l'espace admin
+    (function checkAdminAccess() {
+        const isLoggedIn = sessionStorage.getItem("admin_logged_in") === "true";
+        
+        if (!isLoggedIn) {
+            window.location.href = "admin-login.html";
+            return;
+        }
+        
+        // Afficher le nom de l'admin connecté
+        const adminName = sessionStorage.getItem("admin_username");
+        if (adminName && document.querySelector(".topbar-title p")) {
+            const sessionBadge = document.createElement("span");
+            sessionBadge.style.cssText = "background: #ede9fe; color: #7c3aed; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; margin-left: 10px; font-weight: normal;";
+            sessionBadge.textContent = `👤 ${adminName}`;
+            document.querySelector(".topbar-title p")?.appendChild(sessionBadge);
+        }
+    })();
+
+    // Fonction de déconnexion avec modal de confirmation
+    function adminLogout() {
+        document.getElementById("logoutModal").classList.add("actif");
+    }
+    
+    function confirmLogout() {
+        sessionStorage.removeItem("admin_logged_in");
+        sessionStorage.removeItem("admin_username");
+        sessionStorage.setItem("logout_success", "true");
+        window.location.href = "login_admin.html";
+    }
+    
+    function fermerLogoutModal() {
+        document.getElementById("logoutModal").classList.remove("actif");
+    }
+    
+    // Fermer la modal de déconnexion en cliquant à l'extérieur
+    document.getElementById("logoutModal").addEventListener("click", function(e) {
+        if (e.target === this) fermerLogoutModal();
+    });
+
+    const API = "adminPHP.php";
+    let idASupprimer = null;
+
+    function chargerMedecins() {
+        fetch(API)
+            .then(r => r.json())
+            .then(medecins => { afficherTableau(medecins); stats(medecins); })
+            .catch(() => showAlert("Impossible de contacter le serveur", "erreur"));
+    }
+
+    function afficherTableau(medecins) {
+        const tbody = document.getElementById("tbody");
+        document.getElementById("total-label").textContent = medecins.length + " médecin" + (medecins.length > 1 ? "s" : "");
+        
+        if (!medecins.length) {
+            tbody.innerHTML = `<tr class="empty-row"><td colspan="7">Aucun médecin enregistré.</td></tr>`;
+            return;
+        }
+        
+        tbody.innerHTML = medecins.map(m => {
+            const nomAffichage = m.nom_complet || m.nom;
+            const initiale = nomAffichage ? nomAffichage.charAt(0).toUpperCase() : "?";
+            return `
+            <tr>
+                <td class="td-doux">${m.id}</td>
+                <td><div class="doctor-cell">
+                    <div class="avatar-mini">${initiale}</div>
+                    <span style="font-weight:700">${esc(nomAffichage)}</span>
+                </div></td>
+                <td><span class="spec-pill">🏥 ${esc(m.specialite)}</span></td>
+                <td class="td-doux">${esc(m.email || "—")}</td>
+                <td class="td-doux">${esc(m.telephone || "—")}</td>
+                <td class="td-doux">${esc(m.adresse || "—")}</td>
+                <td><div class="actions-cell">
+                    <button class="btn-edit" onclick="chargerModif(${m.id})">✏️ Modifier</button>
+                    <button class="btn-del"  onclick="ouvrirModal(${m.id})">🗑️ Supprimer</button>
+                </div></td>
+            </tr>
+            `;
+        }).join("");
+    }
+
+    function stats(medecins) {
+        document.getElementById("stat-total").textContent = medecins.length;
+    }
+
+    function sauvegarder() {
+        const id = document.getElementById("medecin-id").value;
+        const nom = document.getElementById("nom").value.trim();
+        const specialite = document.getElementById("specialite").value;
+        const email = document.getElementById("email").value.trim();
+        const motdepasse = document.getElementById("motdepasse").value.trim();
+        const telephone = document.getElementById("telephone").value.trim();
+        const adresse = document.getElementById("adresse").value.trim();
+        
+        if (!nom || !specialite) { 
+            showAlert("Nom et spécialité sont obligatoires.", "erreur"); 
+            return; 
+        }
+        
+        if (!email && !id) { 
+            showAlert("L'email est obligatoire pour un nouveau médecin.", "erreur"); 
+            return; 
+        }
+        
+        if (!motdepasse && !id) { 
+            showAlert("Le mot de passe est obligatoire pour un nouveau médecin.", "erreur"); 
+            return; 
+        }
+        
+        const donnees = { nom, specialite, email, motdepasse, telephone, adresse };
+        const methode = id ? "PUT" : "POST";
+        if (id) donnees.id = id;
+        
+        fetch(API, { 
+            method: methode, 
+            headers: {"Content-Type":"application/json"}, 
+            body: JSON.stringify(donnees) 
+        })
+            .then(r => r.json())
+            .then(res => {
+                if (res.erreur) { 
+                    showAlert(res.erreur, "erreur"); 
+                    return; 
+                }
+                showAlert(res.succes, "succes");
+                document.getElementById("stat-action").textContent = id ? "Modifié" : "Ajouté";
+                reinit(); 
+                chargerMedecins();
+            })
+            .catch(() => showAlert("Erreur réseau — vérifiez XAMPP.", "erreur"));
+    }
+
+    function chargerModif(id) {
+        fetch(`${API}?id=${id}`)
+            .then(r => r.json())
+            .then(m => {
+                if (m.erreur) { 
+                    showAlert(m.erreur, "erreur"); 
+                    return; 
+                }
+                const nomAffichage = m.nom_complet || m.nom;
+                document.getElementById("medecin-id").value  = m.id;
+                document.getElementById("nom").value         = nomAffichage;
+                document.getElementById("specialite").value  = m.specialite;
+                document.getElementById("email").value       = m.email || "";
+                document.getElementById("motdepasse").value  = "";
+                document.getElementById("telephone").value   = m.telephone || "";
+                document.getElementById("adresse").value     = m.adresse || "";
+                document.getElementById("form-titre").textContent = "Modifier le médecin";
+                document.getElementById("btn-cancel").style.display = "flex";
+                document.getElementById("motdepasse").placeholder = "Laisser vide pour conserver l'ancien";
+                document.querySelector(".form-panel").scrollIntoView({ behavior:"smooth" });
+            });
+    }
+
+    function ouvrirModal(id) { 
+        idASupprimer = id; 
+        document.getElementById("modal").classList.add("actif"); 
+    }
+    
+    function fermerModal() { 
+        idASupprimer = null; 
+        document.getElementById("modal").classList.remove("actif"); 
+    }
+    
+    function confirmerSuppression() {
+        if (!idASupprimer) return;
+        fetch(API, { 
+            method:"DELETE", 
+            headers:{"Content-Type":"application/json"}, 
+            body:JSON.stringify({id:idASupprimer}) 
+        })
+            .then(r => r.json())
+            .then(res => { 
+                fermerModal(); 
+                showAlert(res.succes || res.erreur, res.succes ? "succes" : "erreur"); 
+                document.getElementById("stat-action").textContent = "Supprimé"; 
+                chargerMedecins(); 
+            })
+            .catch(() => showAlert("Erreur réseau.", "erreur"));
+    }
+
+    function reinit() {
+        document.getElementById("medecin-id").value = "";
+        document.getElementById("nom").value = "";
+        document.getElementById("specialite").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("motdepasse").value = "";
+        document.getElementById("telephone").value = "";
+        document.getElementById("adresse").value = "";
+        document.getElementById("form-titre").textContent = "Ajouter un médecin";
+        document.getElementById("btn-cancel").style.display = "none";
+        document.getElementById("motdepasse").placeholder = "********";
+        hideAlert();
+    }
+    
+    function annuler() { 
+        reinit(); 
+    }
+    
+    function showAlert(msg, type) { 
+        const a = document.getElementById("alert"); 
+        a.textContent = msg; 
+        a.className = "alert " + type; 
+        a.style.display = "block"; 
+        setTimeout(hideAlert, 4000); 
+    }
+    
+    function hideAlert() { 
+        document.getElementById("alert").style.display = "none"; 
+    }
+    
+    function esc(str) { 
+        if (!str) return "";
+        return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); 
+    }
+
+    // Fermer la modal de suppression en cliquant à l'extérieur
+    document.getElementById("modal").addEventListener("click", function(e) { 
+        if (e.target === this) fermerModal(); 
+    });
+    
+    // Charger les médecins au démarrage
+    chargerMedecins();
+    // Ajoutez cette fonction après la fonction sauvegarder()
+function notifierChangement(type, medecin = null) {
+    // Stocker dans localStorage pour notifier les autres onglets
+    const notification = {
+        type: type, // 'add', 'update', 'delete'
+        medecin: medecin,
+        timestamp: Date.now()
+    };
+    localStorage.setItem('medecin_notification', JSON.stringify(notification));
+    
+    // Nettoyer après un court délai
+    setTimeout(() => {
+        localStorage.removeItem('medecin_notification');
+    }, 500);
+}
+
+// Modifiez la fonction sauvegarder() pour ajouter la notification
+// Remplacer la fonction sauvegarder existante par celle-ci :
+function sauvegarder() {
+    const id = document.getElementById("medecin-id").value;
+    const nom = document.getElementById("nom").value.trim();
+    const specialite = document.getElementById("specialite").value;
+    const email = document.getElementById("email").value.trim();
+    const motdepasse = document.getElementById("motdepasse").value.trim();
+    const telephone = document.getElementById("telephone").value.trim();
+    const adresse = document.getElementById("adresse").value.trim();
+    
+    if (!nom || !specialite) { 
+        showAlert("Nom et spécialité sont obligatoires.", "erreur"); 
+        return; 
+    }
+    
+    if (!email && !id) { 
+        showAlert("L'email est obligatoire pour un nouveau médecin.", "erreur"); 
+        return; 
+    }
+    
+    if (!motdepasse && !id) { 
+        showAlert("Le mot de passe est obligatoire pour un nouveau médecin.", "erreur"); 
+        return; 
+    }
+    
+    const donnees = { nom, specialite, email, motdepasse, telephone, adresse };
+    const methode = id ? "PUT" : "POST";
+    if (id) donnees.id = id;
+    
+    fetch(API, { 
+        method: methode, 
+        headers: {"Content-Type":"application/json"}, 
+        body: JSON.stringify(donnees) 
+    })
+        .then(r => r.json())
+        .then(res => {
+            if (res.erreur) { 
+                showAlert(res.erreur, "erreur"); 
+                return; 
+            }
+            showAlert(res.succes, "succes");
+            document.getElementById("stat-action").textContent = id ? "Modifié" : "Ajouté";
+            
+            // Notifier les autres pages du changement
+            notifierChangement(id ? 'update' : 'add', res.medecin);
+            
+            reinit(); 
+            chargerMedecins();
+            
+            // Afficher un message indiquant que la page médecin va être mise à jour
+            if (!id) {
+                showToast(`Médecin ajouté à la spécialité ${specialite} ! La page des médecins sera mise à jour automatiquement.`);
+            }
+        })
+        .catch(() => showAlert("Erreur réseau — vérifiez XAMPP.", "erreur"));
+}
+
+// Ajouter une fonction showToast pour l'admin
+function showToast(message) {
+    // Créer un toast temporaire
+    const toast = document.createElement('div');
+    toast.textContent = message;
+    toast.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #10b981;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+// Modifiez la fonction confirmerSuppression() pour ajouter la notification
+function confirmerSuppression() {
+    if (!idASupprimer) return;
+    
+    // Récupérer la spécialité du médecin avant suppression
+    fetch(`${API}?id=${idASupprimer}`)
+        .then(r => r.json())
+        .then(medecin => {
+            const specialiteMedecin = medecin.specialite;
+            
+            fetch(API, { 
+                method:"DELETE", 
+                headers:{"Content-Type":"application/json"}, 
+                body:JSON.stringify({id:idASupprimer}) 
+            })
+                .then(r => r.json())
+                .then(res => { 
+                    fermerModal(); 
+                    showAlert(res.succes || res.erreur, res.succes ? "succes" : "erreur"); 
+                    document.getElementById("stat-action").textContent = "Supprimé";
+                    
+                    // Notifier les autres pages
+                    notifierChangement('delete');
+                    
+                    chargerMedecins(); 
+                })
+                .catch(() => showAlert("Erreur réseau.", "erreur"));
+        });
+}
+
+// Ajouter les styles pour le toast s'ils n'existent pas
+const styleToast = document.createElement('style');
+styleToast.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+`;
+document.head.appendChild(styleToast);
+</script>
+
+</body>
+</html>

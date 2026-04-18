@@ -1,0 +1,56 @@
+let allReviews = [];
+
+function addReview() {
+    let stars = document.querySelector('input[name="star"]:checked');
+    let comment = document.getElementById("comment").value.trim();
+
+    if (!stars || comment === "") {
+        alert("Remplir tous les champs !");
+        return;
+    }
+
+    const review = {
+        stars: parseInt(stars.value),
+        comment: comment
+    };
+
+    allReviews.push(review);
+
+    renderReviews();
+    updateAverage();
+
+    // reset
+    document.getElementById("comment").value = "";
+    stars.checked = false;
+}
+
+function renderReviews() {
+    const reviewsList = document.getElementById("reviews-list");
+    reviewsList.innerHTML = "";
+
+    allReviews.slice().reverse().forEach(r => {
+        const div = document.createElement("div");
+        div.classList.add("review");
+        div.innerHTML = `
+            <div class="review-stars">${"★".repeat(r.stars)}</div>
+            <p>${r.comment}</p>
+        `;
+        reviewsList.appendChild(div);
+    });
+}
+
+function updateAverage() {
+    const total = allReviews.length;
+    const sum = allReviews.reduce((acc, r) => acc + r.stars, 0);
+    const avg = total ? (sum / total) : 0;
+    const fullStars = Math.floor(avg);
+    const halfStar = avg - fullStars >= 0.5 ? 1 : 0;
+    const emptyStars = 5 - fullStars - halfStar;
+
+    document.getElementById("average-stars").innerHTML = 
+        "★".repeat(fullStars) + 
+        (halfStar ? "⯨" : "") + 
+        "☆".repeat(emptyStars);
+
+    document.getElementById("total-reviews").innerText = total;
+}

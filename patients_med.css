@@ -1,0 +1,117 @@
+/* RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 0;
+}
+
+/* Bouton retour */
+.btn-back1 {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: white;
+    color: #0d9488;
+    padding: 10px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* Conteneur centré */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Carte formulaire – largeur réduite */
+ .carte1 {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px;           /* vous pouvez aussi augmenter le padding */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    width: 550px;            /* ← valeur à ajuster selon votre besoin */
+    max-width: 95%;          /* pour rester responsive sur mobile */
+    text-align: center;
+}
+
+.carte1 h2{
+    color: #0d9488;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.carte1 p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* Champs avec icônes */
+.box1 {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.box1 i {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #0d9488;
+    font-size: 14px;
+    z-index: 1;
+}
+
+.box1 input,
+.box1 select,
+.box1 textarea {
+    width: 100%;
+    padding: 10px 10px 10px 35px; /* place pour l'icône */
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    outline: none;
+    background: white;
+    font-family: inherit;
+}
+
+.box1 textarea {
+    min-height: 80px;   /* un peu moins haut */
+    resize: vertical;
+}
+
+.box1 select {
+    appearance: none;
+    cursor: pointer;
+}
+
+/* Bouton d'envoi */
+.btn-submit1 {
+    width: 100%;
+    padding: 12px;
+    background: #0d9488;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 5px;
+}
+
+.btn-submit1:hover {
+    background: #089181;
+}

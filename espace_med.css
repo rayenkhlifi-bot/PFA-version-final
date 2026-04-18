@@ -1,0 +1,19 @@
+/* ============================================
+   STYLES POUR LE NOM DU MÉDECIN
+   ============================================ */
+
+   .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.doctor-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0d7a6b;
+    background: #e6f7f4;
+    padding: 6px 14px;
+    border-radius: 30px;
+    margin-left: 15px;
+}

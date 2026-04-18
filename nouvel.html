@@ -1,0 +1,159 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="stylen.css">
+    <script src="scriptn"></script>
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-icon"> <img src="img1.png" alt="" width="150px" height="100px"></div>
+          </a>
+
+      <nav class="nav-links">
+        <a href="nouvel.html" >Accueil</a>
+        <a href="loginm.php">Espace Médecin</a>
+        <a href="login_admin.html"class="espmed">Espace Admin</a>
+      </nav>
+    </div>
+
+  </header>
+            <section class="hero">
+              <div class="slides" id="slides">
+                <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2000&auto=format&fit=crop')"></div>
+              </div>
+              <div class="hero-overlay"></div>
+              <div class="hero-content">
+                <h1>Votre santé,<br><span class="accent">notre priorité</span></h1>
+                <p>Réservez vos rendez-vous en quelques clics avec les meilleurs spécialistes.</p>
+              </div>
+            </section>
+           
+<section class="specialties">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-tag">Nos Services</p>
+      <h2>NOS SPÉCIALITÉS MÉDICALES</h2>
+      <p class="section-sub">Cliquez sur une spécialité pour voir les médecins disponibles.</p>
+    </div>
+
+    <div class="cards-grid">  
+      <a href="medecins.php?specialite=Cardiologie" class="card-link">
+        <div class="specialty-card">
+          <div class="specialty-icon" style="background:#fff1f2; color:#e11d48;">
+            ❤️
+          </div>
+          <h3>Cardiologie</h3>
+          <p>Découvrez nos spécialistes en cardiologie et prenez rendez-vous.</p>
+        </div>
+      </a>
+
+      <a href="medecins.php?specialite=Pédiatrie" class="card-link">
+      <div class="specialty-card">
+        <div class="specialty-icon" style="background:#eff6ff; color:#2563eb;">
+          👶
+        </div>
+        <h3>Pédiatrie</h3>
+        <p>Découvrez nos spécialistes en pédiatrie et prenez rendez-vous.</p>
+      </div>
+    </a>
+
+      <a href="medecins.php?specialite=Dentisterie" class="card-link">
+      <div class="specialty-card"  >
+        <div class="specialty-icon" style="background:#f0fdfa; color:#0d9488;">
+          🦷
+        </div>
+        <h3>Dentisterie </h3>
+        <p>Découvrez nos spécialistes en dentisterie et prenez rendez-vous.</p>
+      </div>
+
+      <a href="medecins.php?specialite=Ophtalmologie" class="card-link">
+      <div class="specialty-card">
+        <div class="specialty-icon" style="background:#eef2ff; color:#4f46e5;">
+          👁️
+        </div>
+        <h3>Ophtalmologie</h3>
+        <p>Découvrez nos spécialistes en ophtalmologie et prenez rendez-vous.</p>
+      </div></a>
+
+      <a href="medecins.php?specialite=Dermatologie" class="card-link">
+      <div class="specialty-card">
+        <div class="specialty-icon" style="background:#fff7ed; color:#ea580c;">
+          🌿
+        </div>
+        <h3>Dermatologie</h3>
+        <p>Découvrez nos spécialistes en dermatologie et prenez rendez-vous.</p>
+      </div>
+    </a>
+
+    <a href="medecins.php?specialite=Généraliste" class="card-link">
+      <div class="specialty-card">
+        <div class="specialty-icon" style="background:#faf5ff; color:#7c3aed;">
+            👨‍⚕️
+        </div>
+        <h3>Généraliste</h3>
+        <p>Découvrez nos spécialistes en radiologie et prenez rendez-vous.</p>
+      </div>
+    </a>
+    </div>
+  </div>
+  <div class="review-section">
+    <h2>Donnez votre avis</h2>
+  
+    <div class="average-rating">
+        Moyenne : <div class="stars" id="average-stars">★ ★ ★ ★ ☆</div>
+        (<span id="total-reviews">0</span> avis)
+    </div>
+  
+    <textarea id="comment" placeholder="Votre avis..."></textarea>
+  
+    <div class="rating">
+        <input type="radio" name="star" value="5" id="s5"><label for="s5">★</label>
+        <input type="radio" name="star" value="4" id="s4"><label for="s4">★</label>
+        <input type="radio" name="star" value="3" id="s3"><label for="s3">★</label>
+        <input type="radio" name="star" value="2" id="s2"><label for="s2">★</label>
+        <input type="radio" name="star" value="1" id="s1"><label for="s1">★</label>
+    </div>
+  
+    <button onclick="addReview()">Envoyer</button>
+  
+    <div id="reviews-list"></div>
+  </div>
+</section>
+
+
+            <footer class="footer">
+                <div class="container footer-grid">
+              
+                  <div class="footer-brand">
+                    <p>Votre santé, notre priorité. Découvrez nos spécialistes et prenez rendez-vous facilement pour un suivi médical de qualité.</p>
+                    <div class="footer-contacts">
+                      <div>&#128222; +216 71 123 456</div>
+                      <div>&#9993; contact@Care4U.tn</div>
+                      <div>&#128205; Centre Médical, Tunis, Tunisie</div>
+                    </div>
+                  </div> 
+                  
+
+                  <div class="footer-col">
+                    <h4>Liens Rapides</h4><br><br>
+                    <ul>
+                      <li><a href="nouvel.html">Accueil</a></li>
+                      <li><a href="loginm.php">Espace Médecin</a></li>
+                    </ul>
+                  </div>
+                </div>
+              
+                <div class="footer-bottom">
+                  <div class="container footer-bottom-row">
+                    <p>© Care4U, Tous droits réservés.</p>
+                    <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="to-top"></button> 
+                    <!-- behavior smooth pour retourner vers le haut de la page daucement
+                    scrollTo c'est une fonction JS pour déplacer la page -->
+                    
+</body>
+</html>
